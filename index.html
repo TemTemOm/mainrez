@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tem Site</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 80px;
+      font-size: 40px;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #f59e0b;
+      cursor: pointer;
+    }
+
+    .cookie {
+      position: absolute;
+      font-size: 20px;
+      animation: fall 1s linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100px); opacity: 0; }
+    }
+
+    #count {
+      margin-top: 15px;
+      color: #d1d5db;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>hi! i'm tem!</h1>
+
+  <button class="btn" onclick="getCookie()">click for a cookie 🍪</button>
+
+  <div id="count">Cookies: 0</div>
+
+  <script>
+    let cookies = localStorage.getItem("cookies") || 0;
+    document.getElementById("count").innerText = "Cookies: " + cookies;
+
+    function getCookie() {
+      cookies++;
+      localStorage.setItem("cookies", cookies);
+      document.getElementById("count").innerText = "Cookies: " + cookies;
+
+      let c = document.createElement("div");
+      c.className = "cookie";
+      c.innerText = "🍪 +1 cookie!";
+      c.style.left = Math.random() * window.innerWidth + "px";
+      c.style.top = "50%";
+
+      document.body.appendChild(c);
+
+      setTimeout(() => c.remove(), 1000);
+    }
+  </script>
+
+</body>
+</html>
